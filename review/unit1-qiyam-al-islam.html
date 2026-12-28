@@ -608,6 +608,12 @@ table.tb tr:nth-child(even) td{background:rgba(23,36,60,.45)}
   background:rgba(82,209,156,.10);border-right:3px solid rgba(82,209,156,.7);border-radius:8px;padding:9px 13px}
 .exam-answer.is-open{display:block}
 @keyframes fall{to{transform:translateY(104vh) rotate(540deg);opacity:.1}}
+  .start-audio{margin-top:16px;padding:12px 14px;border:1px solid rgba(223,170,91,.45);border-radius:14px;background:rgba(223,170,91,.07)}
+  .start-audio-title{font-weight:800;font-size:14px;color:#dfaa5b;margin-bottom:10px}
+  .start-audio-grid{display:flex;flex-wrap:wrap;gap:8px}
+  .start-audio-grid .btn{font-size:12.5px}
+  .start-audio-grid .btn.is-playing{background:rgba(223,170,91,.25);border-color:#dfaa5b;color:#f2ece1}
+  #start-audio-el{width:100%;margin-top:10px;display:block}
 </style>
 </head>
 <body>
@@ -650,6 +656,11 @@ table.tb tr:nth-child(even) td{background:rgba(23,36,60,.45)}
         <div class="start-actions">
           <button class="btn btn-primary" id="btn-start">ابدأ الرحلة</button>
           <button class="btn btn-ghost hidden" id="btn-continue">أكمل من حيث توقفت</button>
+        </div>
+        <div class="start-audio" id="start-audio">
+          <div class="start-audio-title">🎧 التسجيلات الصوتية السبعة — اسمع شرح أي محطة من هنا</div>
+          <div class="start-audio-grid" id="start-audio-grid"></div>
+          <audio id="start-audio-el" controls preload="metadata"></audio>
         </div>
         <div class="start-note" id="start-note">تقدّمك يُحفظ تلقائيًا على هذا الجهاز.</div>
       </div>
@@ -4603,5 +4614,29 @@ window.SLIDES={
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
   <span>الرئيسية</span>
 </a>
+<script>
+(function () {
+  var names = { 1: '١ — عقيدة', 2: '٢ — قرآن كريم', 3: '٣ — تجويد', 4: '٤ — عبادات', 5: '٥ — سِيَر', 6: '٦ — سِيَر وأعلام', 7: '٧ — قِيَم وأخلاق' };
+  var grid = document.getElementById('start-audio-grid');
+  var el = document.getElementById('start-audio-el');
+  if (!grid || !el) return;
+  Object.keys(names).forEach(function (key) {
+    var n = Number(key);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn btn-ghost btn-sm';
+    b.textContent = '▶ ' + names[key];
+    b.addEventListener('click', function () {
+      var src = (window.AUDIO || {})[n] || ('audio/' + String(n).padStart(2, '0') + '.mp3');
+      el.src = src;
+      var p = el.play();
+      if (p && p.catch) p.catch(function () {});
+      Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove('is-playing'); });
+      b.classList.add('is-playing');
+    });
+    grid.appendChild(b);
+  });
+})();
+</script>
 </body>
 </html>

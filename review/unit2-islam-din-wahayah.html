@@ -1608,6 +1608,9 @@
             <a href="#exam-section" class="btn btn-gold" style="text-decoration: none;">
               اختبار المحاكاة (١٥ دقيقة)
             </a>
+            <button type="button" class="btn btn-primary" id="hero-surah-btn" onclick="openSurahRecitation()">
+              🎧 تلاوة سورة الحشر كاملة
+            </button>
           </div>
         </div>
 
@@ -3207,6 +3210,16 @@
       updateKPIs();
       renderRoadmap();
       renderLessonWorkspace();
+    }
+    function openSurahRecitation() {
+      selectLesson(2);
+      const card = document.getElementById(`full-surah-card`);
+      if (card) card.scrollIntoView({ behavior: `smooth`, block: `center` });
+      const a = surahEl();
+      if (a) {
+        const p = a.play();
+        if (p && typeof p.catch === `function`) p.catch(() => {});
+      }
     }
     function buildFullSurahCard() {
       return `
