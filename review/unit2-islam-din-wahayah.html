@@ -5011,5 +5011,21 @@
     initApp();
     initSlideLightboxGestures();
   </script>
+
+<!-- زر الرجوع للصفحة الرئيسية (أُضيف عند النشر) -->
+<style>
+  #instinct-home{position:fixed;left:14px;bottom:14px;z-index:90;display:inline-flex;align-items:center;gap:6px;
+    font-family:'Cairo','Segoe UI',system-ui,sans-serif;font-size:13px;font-weight:700;line-height:1;
+    padding:9px 14px;border-radius:999px;text-decoration:none;color:#fff;
+    background:rgba(15,81,50,.94);border:1px solid rgba(201,162,39,.6);
+    box-shadow:0 6px 18px rgba(0,0,0,.28);-webkit-tap-highlight-color:transparent}
+  #instinct-home:hover,#instinct-home:focus-visible{background:#0B3E26}
+  #instinct-home svg{width:14px;height:14px;flex:0 0 auto}
+  @media print{#instinct-home{display:none}}
+</style>
+<a id="instinct-home" href="/review/" title="الصفحة الرئيسية" aria-label="الرجوع إلى الصفحة الرئيسية">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+  <span>الرئيسية</span>
+</a>
 </body>
 </html>
