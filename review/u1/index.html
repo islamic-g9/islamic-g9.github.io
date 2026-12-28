@@ -668,7 +668,7 @@ table.tb tr:nth-child(even) td{background:rgba(23,36,60,.45)}
           <button class="btn btn-ghost hidden" id="btn-continue">أكمل من حيث توقفت</button>
         </div>
         <div class="start-audio" id="start-audio">
-          <div class="start-audio-title">🎧 التسجيلات الصوتية السبعة — اسمع شرح أي محطة من هنا</div>
+          <div class="start-audio-title">🎧 التسجيلات الصوتية — رسالة الترحيب وشرح المحطات السبع وكلمة الختام</div>
           <div class="start-audio-grid" id="start-audio-grid"></div>
           <audio id="start-audio-el" controls preload="metadata"></audio>
         </div>
@@ -3540,13 +3540,24 @@ window.EXAM_BANK = [
 </script>
 <script>
 window.AUDIO={
-1:"../audio/u1-1.mp3",
-2:"../audio/u1-2.mp3",
-3:"../audio/u1-3.mp3",
-4:"../audio/u1-4.mp3",
-5:"../audio/u1-5.mp3",
-6:"../audio/u1-6.mp3",
-7:"../audio/u1-7.mp3",
+1:"../audio/u1-l1.mp3",
+2:"../audio/u1-l2.mp3",
+3:"../audio/u1-l3.mp3",
+4:"../audio/u1-l4.mp3",
+5:"../audio/u1-l5.mp3",
+6:"../audio/u1-l6.mp3",
+7:"../audio/u1-l7.mp3",
+};
+window.AUDIO_START={
+0:"../audio/u1-welcome.mp3",
+1:"../audio/u1-l1.mp3",
+2:"../audio/u1-l2.mp3",
+3:"../audio/u1-l3.mp3",
+4:"../audio/u1-l4.mp3",
+5:"../audio/u1-l5.mp3",
+6:"../audio/u1-l6.mp3",
+7:"../audio/u1-l7.mp3",
+8:"../audio/u1-closing.mp3",
 };
 </script>
 <script>
@@ -4347,7 +4358,7 @@ window.SLIDES={
   function buildAudioBar(st) {
     const bar = $('#audio-bar');
     if (!bar) return;
-    if (!st || st.id > 7) {
+    if (!st || st.id > 8) {
       stopAudio();
       audioEl = null;
       audioStation = null;
@@ -4358,7 +4369,8 @@ window.SLIDES={
     if (audioStation === st.id && audioEl) { bar.hidden = false; paintAudio(); return; }
     stopAudio();
     audioStation = st.id;
-    const embedded = (window.AUDIO || {})[st.id];
+    const isClosing = st.id === 8;
+    const embedded = isClosing ? (window.AUDIO_START || {})[8] : (window.AUDIO || {})[st.id];
     const src = embedded || ('audio/' + String(st.id).padStart(2, '0') + '.mp3');
     audioEl = new Audio(src);
     audioEl.preload = 'metadata';
@@ -4367,7 +4379,7 @@ window.SLIDES={
     bar.innerHTML = `
       <button class="ab-play" id="ab-play" type="button" aria-label="تشغيل الشرح الصوتي">${svg('play')}</button>
       <div class="ab-main">
-        <div class="ab-title">الشرح الصوتي للدرس <span>— اسمع الدرس قبل التحدي</span></div>
+        <div class="ab-title">${isClosing ? 'كلمة الختام <span>— اسمعها قبل ما تبدأ البنك الذهبي</span>' : 'الشرح الصوتي للدرس <span>— اسمع الدرس قبل التحدي</span>'}</div>
         <div class="ab-track" id="ab-track"><i id="ab-fill"></i></div>
       </div>
       <div class="ab-time" id="ab-time">٠:٠٠ / ٠:٠٠</div>
@@ -4626,7 +4638,7 @@ window.SLIDES={
 </a>
 <script>
 (function () {
-  var names = { 1: '١ — عقيدة', 2: '٢ — قرآن كريم', 3: '٣ — تجويد', 4: '٤ — عبادات', 5: '٥ — سِيَر', 6: '٦ — سِيَر وأعلام', 7: '٧ — قِيَم وأخلاق' };
+  var names = { 0: 'الترحيب وبداية الرحلة', 1: '١ — عقيدة', 2: '٢ — قرآن كريم', 3: '٣ — تجويد', 4: '٤ — عبادات', 5: '٥ — سِيَر', 6: '٦ — سِيَر وأعلام', 7: '٧ — قِيَم وأخلاق', 8: 'كلمة الختام' };
   var grid = document.getElementById('start-audio-grid');
   var el = document.getElementById('start-audio-el');
   if (!grid || !el) return;
@@ -4637,7 +4649,7 @@ window.SLIDES={
     b.className = 'btn btn-ghost btn-sm';
     b.textContent = '▶ ' + names[key];
     b.addEventListener('click', function () {
-      var src = (window.AUDIO || {})[n] || ('audio/' + String(n).padStart(2, '0') + '.mp3');
+      var src = (window.AUDIO_START || window.AUDIO || {})[n] || ('audio/' + String(n).padStart(2, '0') + '.mp3');
       el.src = src;
       var p = el.play();
       if (p && p.catch) p.catch(function () {});
