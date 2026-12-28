@@ -3225,6 +3225,56 @@
       renderRoadmap();
       renderLessonWorkspace();
     }
+    function buildFullSurahCard() {
+      return `
+        <div class="audio-card" id="full-surah-card" style="border-color: var(--secondary-gold); background: var(--secondary-container);">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+            <div class="box-kicker" style="margin: 0; color: var(--primary);">🎧 تلاوة سورة الحشر كاملة — من أول السورة إلى الآية ٢٤</div>
+            <span class="status-pill pending">تسجيل كامل</span>
+          </div>
+          <p style="margin: 0; font-weight: 700; color: var(--on-surface);">استمع للسورة كاملة بصوت الشيخ مشاري راشد العفاسي قبل مراجعة الآيات، ثم ارجع لتدريب الاستذكار بالأسفل آية بآية.</p>
+          <div class="audio-controls-row">
+            <button type="button" class="btn btn-primary btn-sm" id="surah-play-btn" onclick="toggleFullSurahPlay()">▶ تشغيل التلاوة كاملة</button>
+            <a class="btn btn-gold btn-sm" href="/audio/surat-al-hashr.mp3" target="_blank" rel="noopener" style="text-decoration: none;">فتح التلاوة في نافذة مستقلة</a>
+            <span class="audio-time" id="surah-time-label">00:00 / 00:00</span>
+          </div>
+          <audio id="full-surah-audio" src="/audio/surat-al-hashr.mp3" preload="none" controls style="width: 100%;"
+            ontimeupdate="onSurahTimeUpdate()" onloadedmetadata="onSurahTimeUpdate()" onended="onSurahEnded()" onerror="onSurahError()"></audio>
+          <div class="audio-notice is-hidden" id="surah-notice">تعذّر تحميل تسجيل السورة في الوقت الحالي. جرّب زر «فتح التلاوة في نافذة مستقلة»، أو أعد تحميل الصفحة.</div>
+        </div>
+      `;
+    }
+    function surahEl() { return document.getElementById(`full-surah-audio`); }
+    function onSurahTimeUpdate() {
+      const a = surahEl();
+      const label = document.getElementById(`surah-time-label`);
+      if (!a || !label) return;
+      const total = isFinite(a.duration) && a.duration > 0 ? a.duration : 0;
+      label.textContent = `${formatSecs(a.currentTime)} / ${formatSecs(total)}`;
+      const btn = document.getElementById(`surah-play-btn`);
+      if (btn) btn.textContent = a.paused || a.ended ? `▶ تشغيل التلاوة كاملة` : `⏸ إيقاف مؤقت`;
+    }
+    function onSurahEnded() {
+      const btn = document.getElementById(`surah-play-btn`);
+      if (btn) btn.textContent = `▶ تشغيل التلاوة كاملة من الأول`;
+    }
+    function onSurahError() {
+      const notice = document.getElementById(`surah-notice`);
+      if (notice) notice.classList.remove(`is-hidden`);
+    }
+    function toggleFullSurahPlay() {
+      const a = surahEl();
+      if (!a) return;
+      if (a.paused || a.ended) {
+        if (audioEl) audioEl.pause();
+        stopBrowserTTS(false);
+        const p = a.play();
+        if (p && typeof p.then === `function`) p.then(() => onSurahTimeUpdate()).catch(() => onSurahError());
+      } else {
+        a.pause();
+        onSurahTimeUpdate();
+      }
+    }
     function buildVisualSchematic(type) {
       if (type === `madd`) {
         return `
@@ -3397,6 +3447,7 @@
             <div>${getPersonalizedScript(lesson.colloquialScript)}</div>
           </div>
         </div>
+        ${lesson.id === 2 ? buildFullSurahCard() : ``}
         <!-- Concentrated Explanation Cards -->
         <div>
           <h4 style="margin: 0 0 12px; font-size: 1.12rem; color: var(--on-surface);">الخلاصة المركّزة للدرس</h4>
