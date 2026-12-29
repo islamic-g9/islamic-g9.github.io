@@ -670,7 +670,7 @@ table.tb tr:nth-child(even) td{background:rgba(23,36,60,.45)}
         <div class="start-audio" id="start-audio">
           <div class="start-audio-title">🎧 التسجيلات الصوتية — رسالة الترحيب وشرح المحطات السبع وكلمة الختام</div>
           <div class="start-audio-grid" id="start-audio-grid"></div>
-          <audio id="start-audio-el" controls preload="metadata"></audio>
+          <audio id="start-audio-el" controls preload="metadata" src="../audio/u1-welcome.mp3"></audio>
         </div>
         <div class="start-note" id="start-note">تقدّمك يُحفظ تلقائيًا على هذا الجهاز.</div>
       </div>
@@ -4657,6 +4657,7 @@ window.SLIDES={
       b.classList.add('is-playing');
     });
     grid.appendChild(b);
+    if (n === 0) b.classList.add('is-playing');
   });
 })();
 </script>
